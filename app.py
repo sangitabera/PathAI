@@ -363,45 +363,7 @@ st.markdown(
 
 
 # ============================================================
-# TOP STATUS
-# ============================================================
-
-status_col1, status_col2, status_col3, status_col4 = st.columns(4)
-
-with status_col1:
-    st.metric(
-        "Planning Mode",
-        "Multi-Agent",
-    )
-
-with status_col2:
-    st.metric(
-        "Human Review",
-        "Enabled",
-    )
-
-with status_col3:
-    st.metric(
-        "Session",
-        st.session_state.thread_id[:8],
-    )
-
-with status_col4:
-    if st.session_state.pending_review:
-        st.metric(
-            "Status",
-            "Review Required",
-        )
-    else:
-        st.metric(
-            "Status",
-            "Ready",
-        )
-
-
-# ============================================================
 # CHAT HISTORY
-# ============================================================
 
 if st.session_state.messages:
 
@@ -544,16 +506,10 @@ if plan_clicked:
         st.rerun()
 
     except requests.RequestException as exc:
-
-        st.error(
-            f"Could not connect to the TripMate API: {exc}"
-        )
+        st.error(f"Could not connect to the TripMate API: {exc}")
 
     except Exception as exc:
-
-        st.error(
-            f"Travel planning failed: {exc}"
-        )
+        st.error(f"Travel planning failed: {exc}")
 
 
 # ============================================================
@@ -572,39 +528,25 @@ if result:
     # Guardrail / Supervisor
     # --------------------------------------------------------
 
-    with st.expander(
-        "🛡️ Guardrail & Supervisor",
-        expanded=True,
-    ):
+    with st.expander("🛡️ Guardrail & Supervisor", expanded=True,):
 
         guard_col1, guard_col2 = st.columns(2)
-
         with guard_col1:
 
             st.markdown("#### Guardrail")
 
-            allowed = result.get(
-                "guardrail_allowed"
-            )
+            allowed = result.get("guardrail_allowed")
 
             if allowed is True:
-                st.success(
-                    "Travel request accepted."
-                )
+                st.success("Travel request accepted.")
 
             elif allowed is False:
-                st.error(
-                    "Request rejected by guardrail."
-                )
+                st.error("Request rejected by guardrail.")
 
             else:
-                st.info(
-                    "Guardrail result not returned."
-                )
+                st.info("Guardrail result not returned.")
 
-            reason = result.get(
-                "guardrail_reason"
-            )
+            reason = result.get("guardrail_reason")
 
             if reason:
                 st.caption(reason)
@@ -612,30 +554,18 @@ if result:
         with guard_col2:
 
             st.markdown("#### Supervisor")
-
-            agents = result.get(
-                "selected_agents",
-                [],
-            )
+            agents = result.get("selected_agents", [],)
 
             if agents:
 
                 for agent in agents:
-
-                    st.markdown(
-                        f'<span class="agent-badge">{agent}</span>',
-                        unsafe_allow_html=True,
-                    )
+                    st.markdown(f'<span class="agent-badge">{agent}</span>', unsafe_allow_html=True,)
 
             else:
 
-                st.caption(
-                    "No agent routing information returned."
-                )
+                st.caption("No agent routing information returned.")
 
-            supervisor_reason = result.get(
-                "supervisor_reasoning"
-            )
+            supervisor_reason = result.get("supervisor_reasoning")
 
             if supervisor_reason:
                 st.caption(
