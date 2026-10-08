@@ -28,5 +28,5 @@ if not GROQ_API_KEY:
 llm = ChatGroq(
     model="qwen/qwen3.8-27b",
     temperature=0.2,
-    max_tokens=1024,
+    max_tokens=1000,
 )
