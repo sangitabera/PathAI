@@ -574,58 +574,6 @@ if result:
 
 
     # --------------------------------------------------------
-    # Trip constraints
-    # --------------------------------------------------------
-
-    constraints = result.get(
-        "trip_constraints",
-        {},
-    )
-
-    if constraints:
-
-        st.markdown("### 📋 Extracted Trip Constraints")
-
-        c1, c2, c3, c4 = st.columns(4)
-
-        with c1:
-            st.markdown(
-                '<div class="info-card">'
-                '<div class="card-title">Destination</div>'
-                f'<div class="card-value">{display_value(constraints.get("destination"))}</div>'
-                '</div>',
-                unsafe_allow_html=True,
-            )
-
-        with c2:
-            st.markdown(
-                '<div class="info-card">'
-                '<div class="card-title">Origin</div>'
-                f'<div class="card-value">{display_value(constraints.get("origin"))}</div>'
-                '</div>',
-                unsafe_allow_html=True,
-            )
-
-        with c3:
-            st.markdown(
-                '<div class="info-card">'
-                '<div class="card-title">Duration</div>'
-                f'<div class="card-value">{display_value(constraints.get("duration"))}</div>'
-                '</div>',
-                unsafe_allow_html=True,
-            )
-
-        with c4:
-            st.markdown(
-                '<div class="info-card">'
-                '<div class="card-title">Budget</div>'
-                f'<div class="card-value">{display_value(constraints.get("budget"))}</div>'
-                '</div>',
-                unsafe_allow_html=True,
-            )
-
-
-    # --------------------------------------------------------
     # Specialist results
     # --------------------------------------------------------
 
