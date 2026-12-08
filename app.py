@@ -1,10 +1,11 @@
 import uuid
+import os
 from datetime import datetime
-
+from dotenv import load_dotenv
 import requests
 import streamlit as st
 
-
+load_dotenv()
 # ============================================================
 # CONFIG
 # ============================================================
@@ -17,7 +18,7 @@ st.set_page_config(
 )
 
 DEFAULT_API_URL = "http://127.0.0.1:8000"
-
+BACKEND_URL = os.getenv("BACKEND_URL", DEFAULT_API_URL)
 
 # ============================================================
 # CUSTOM CSS
@@ -124,7 +125,7 @@ st.markdown(
 # ============================================================
 
 if "api_url" not in st.session_state:
-    st.session_state.api_url = DEFAULT_API_URL
+    st.session_state.api_url = BACKEND_URL
 
 if "thread_id" not in st.session_state:
     st.session_state.thread_id = str(uuid.uuid4())
